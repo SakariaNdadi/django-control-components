@@ -1,4 +1,4 @@
-{% extends "django_control_components/panels/base.html" %}
+{% extends dcc_base_template|default:"django_control_components/panels/base.html" %}
 {% block content %}
   <h1>{{ resource_label }}</h1>
   <form method="post" enctype="multipart/form-data">

@@ -1,4 +1,4 @@
-{% extends "django_control_components/panels/base.html" %}
+{% extends dcc_base_template|default:"django_control_components/panels/base.html" %}
 {% block head_extra %}
   {% for asset in widget_assets %}
   {% if asset.kind == "style" %}<link rel="stylesheet" href="{{ asset.url }}">{% else %}<script defer src="{{ asset.url }}"></script>{% endif %}

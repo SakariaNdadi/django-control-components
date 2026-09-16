@@ -58,6 +58,7 @@ class Panel:
         self.brand_image: str = ""
         self.content_style: str = ""
         self._sidebar_searchable: bool = False
+        self._base_template: str = "django_control_components/panels/base.html"
         self._global_search_url: str = ""
 
     def sidebar_searchable(self, value: bool = True) -> Self:
@@ -74,6 +75,10 @@ class Panel:
 
     def resources(self, resources: list[type[Resource]]) -> Self:
         self._resources = list(resources)
+        return self
+
+    def base_template(self, template: str) -> Self:
+        self._base_template = template
         return self
 
     def pages(self, pages: list[type[Any]]) -> Self:

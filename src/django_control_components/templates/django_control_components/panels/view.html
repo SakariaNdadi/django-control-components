@@ -1,4 +1,4 @@
-{% extends "django_control_components/panels/base.html" %}
+{% extends dcc_base_template|default:"django_control_components/panels/base.html" %}
 {% block content %}
   <header class="dcc-panel__header">
     <h1>{{ object }}</h1>

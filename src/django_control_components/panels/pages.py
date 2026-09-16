@@ -67,6 +67,7 @@ class PanelPage(TemplateView):
         ctx["sidebar"] = panel_sidebar(self.panel, self.request)
         ctx["topbar"] = _topbar(self.panel)
         ctx["content_style"] = self.panel.content_style
+        ctx["dcc_base_template"] = self.panel._base_template
         ctx["resource_label"] = self.nav_label or self.slug.title() or "Dashboard"
         return ctx
 
@@ -149,6 +150,7 @@ class _ResourcePage(TemplateView):
         ctx["sidebar"] = panel_sidebar(self.panel, self.request)
         ctx["topbar"] = _topbar(self.panel)
         ctx["content_style"] = self.panel.content_style
+        ctx["dcc_base_template"] = self.panel._base_template
         return ctx
 
 
