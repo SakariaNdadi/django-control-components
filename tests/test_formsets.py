@@ -68,3 +68,15 @@ def test_relation_manager_builds_valid_inline_formset(db):
     saved = formset.save()
     assert saved[0].article == article
     assert article.comments.get().author_name == "Grace"
+
+
+def test_relation_manager_ordered_adds_django_order_field(db):
+    author = Author.objects.create(name="Ada")
+    article = Article.objects.create(title="T", slug="ordered", author=author)
+    schema = Schema.make().form(CommentForm).strict().schema([TextInput.make("author_name")])
+    manager = RelationManager.make(Article, Comment, schema).ordered()
+
+    formset = manager.build(article)
+
+    assert "ORDER" in formset.forms[0].fields
+    assert 'name="comments-0-ORDER"' in str(manager.render(formset))

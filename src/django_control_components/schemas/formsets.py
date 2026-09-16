@@ -143,6 +143,7 @@ class RelationManager(_FormCollection):
             fk_name=self.fk_name,
             extra=self.extra,
             can_delete=self.can_delete,
+            can_order=self.can_order,
             min_num=self.min_num,
             max_num=self.max_num,
             validate_min=True,
