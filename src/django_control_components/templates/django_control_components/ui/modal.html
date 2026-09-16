@@ -12,6 +12,7 @@
       <button type="button" class="dcc-btn dcc-btn--ghost dcc-btn--icon" x-on:click="open = false" aria-label="Close">✕</button>
     </div>
     {% endif %}
+    {# body_html is developer-authored template markup passed by the call site, not end-user input #}
     <div class="dcc-modal__body">{{ body_html|safe }}</div>
   </div>
 </div>
