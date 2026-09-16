@@ -65,9 +65,12 @@ class TypeRegistry[T]:
         return sorted(self._types)
 
     def info(self, name: str) -> TypeInfo:
+        import dataclasses
+
         from .describe import describe_type
 
-        return describe_type(self.get(name), overrides=self._overrides.get(name))
+        info = describe_type(self.get(name), overrides=self._overrides.get(name))
+        return dataclasses.replace(info, name=name)
 
     def describe_all(self) -> list[TypeInfo]:
         return [self.info(name) for name in self.names()]
